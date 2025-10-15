@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {},
+      },
+      plugins: [daisyui],
+    }
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@2.51.6/dist/full.css" rel="stylesheet" type="text/css" />
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="card w-full max-w-md shadow-xl bg-white p-6">
+    <h2 class="text-2xl font-bold mb-4 text-center">Upload Documenti</h2>
+    <form action="upload.php" method="post" enctype="multipart/form-data" class="space-y-4">
+
+      <div class="form-control">
+        <label class="label">
+          <span class="label-text">Nome</span>
+        </label>
+        <input type="text" name="nome" placeholder="Inserisci il tuo nome" class="input input-bordered w-full" required>
+      </div>
+
+      <div class="form-control">
+        <label class="label">
+          <span class="label-text">Cognome</span>
+        </label>
+        <input type="text" name="cognome" placeholder="Inserisci il tuo cognome" class="input input-bordered w-full" required>
+      </div>
+
+      <div class="form-control">
+        <label class="label">
+          <span class="label-text">Immagine</span>
+        </label>
+        <input type="file" name="immagine" class="file-input file-input-bordered w-full" accept="image/*" required>
+      </div>
+
+      <div class="form-control">
+        <label class="label">
+          <span class="label-text">CV</span>
+        </label>
+        <input type="file" name="cv" class="file-input file-input-bordered w-full" accept=".pdf,.doc,.docx" required>
+      </div>
+
+      <div class="form-control mt-6">
+        <button type="submit" class="btn btn-primary w-full">Upload</button>
+      </div>
+
+    </form>
+  </div>
+
+</body>
+</html>
